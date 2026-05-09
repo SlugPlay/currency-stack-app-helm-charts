@@ -1,0 +1,85 @@
+# Default values for app-helm-charts.
+
+# -----------------------------------
+# Main settings of deploy
+# -----------------------------------
+enviroment: default
+appName: currency-app
+namespace: currency-app-default
+appPort: 8000
+appLabel: currency
+
+
+# -----------------------------------
+# Deployment
+# -----------------------------------
+replicaCount: 1
+
+image:
+  repository: slugplayworking/currency-app-min
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+# CPU limits не указываем, так как могут возникнуть избыточный троттлинг и задержки
+resources:
+  requests:
+    memory: "256Mi"
+    cpu: "100m"
+  limits:
+    memory: "256Mi"
+
+
+livenessProbe:
+  httpGet:
+    path: /info
+    port: 8000
+  initialDelaySeconds: 30
+  periodSeconds: 5
+  timeoutSeconds: 5
+  successThreshold: 1
+  failureThreshold: 5
+
+
+readinessProbe:
+  httpGet:
+    path: /info
+    port: 8000
+  initialDelaySeconds: 15
+  periodSeconds: 5
+  timeoutSeconds: 5
+  successThreshold: 1
+  failureThreshold: 5
+
+
+# -----------------------------------
+# Horizontal Pod Autoscaler
+# -----------------------------------
+autoscaling:
+  enabled: false
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+
+
+# -----------------------------------
+# Pod Distruption Budget
+# -----------------------------------
+minAvailablePods: 2
+
+
+# -----------------------------------
+# HTTP Route
+# -----------------------------------
+httpRoute:
+  parentRefs:
+  - name: currency-app-gateway
+    namespace: networking
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /
+  hostnames:
+    enabled: false
+    name: ""

@@ -1,0 +1,16 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: "{{ .Values.appName }}-pdb"
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: {{ .Values.appLabel }}
+    enviroment: {{ .Values.enviroment }}
+    type: pdb
+spec:
+  minAvailable: {{ .Values.minAvailablePods }}
+  selector:
+    matchLabels:
+      app: {{ .Values.appLabel }}
+      enviroment: {{ .Values.enviroment }}
+      type: pod
