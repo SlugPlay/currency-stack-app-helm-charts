@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "{{ .Values.appName }}-deployment"
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: {{ .Values.appLabel }}
+    enviroment: {{ .Values.enviroment }}
+    type: deployment
+spec:
+  replicas: {{ .Values.replicaCount }}
+  {{- if eq .Values.environment "production" }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
+  {{- end }}
+  selector:
+    matchLabels:
+      app: {{ .Values.appLabel }}
+      enviroment: {{ .Values.enviroment }}
+      type: pod
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.appLabel }}
+        enviroment: {{ .Values.enviroment }}
+        type: pod
+    spec:
+      containers:
+        - name: "{{ .Values.appName }}-container"
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.appPort }}
+          # -------------------------
+          # Resources
+          # -------------------------
+          {{- with .Values.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          # -------------------------
+          # livenessProbe
+          # -------------------------
+          {{- with .Values.livenessProbe }}
+          livenessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          # -------------------------
+          # readinessProbe
+          # -------------------------
+          {{- with .Values.readinessProbe }}
+          readinessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+
