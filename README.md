@@ -38,13 +38,13 @@ app-helm-charts/
 
 ## Окружения
 
-### default (локальная разработка)
+### default
 
 ```bash
 helm install currency-app .
 ```
 
-- Hostname: `localhost`
+- Hostname: `-`
 - Реплики: `1`
 - Resources: минимальные
 
@@ -56,7 +56,7 @@ helm install currency-app . -f values-staging.yaml
 
 - Namespace: `currency-app-staging`
 - Hostname: `staging.slugplay.space`
-- Image tag: SHA коммита (обновляется Jenkins при пуше в `main`)
+- Image tag: SHA коммита
 - Реплики: `3`
 
 ### production
@@ -67,7 +67,7 @@ helm install currency-app . -f values-production.yaml
 
 - Namespace: `currency-app-production`
 - Hostname: `slugplay.space`
-- Image tag: semver тег (обновляется Jenkins при создании тега `v*`)
+- Image tag: semver тег
 - Реплики: `3`
 - RollingUpdate стратегия
 
