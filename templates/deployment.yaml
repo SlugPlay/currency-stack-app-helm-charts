@@ -32,6 +32,9 @@ spec:
         - name: "{{ .Values.appName }}-container"
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          envFrom:
+            - configMapRef:
+                name: "{{ .Values.appName }}-configmap"
           ports:
             - name: http
               containerPort: {{ .Values.appPort }}

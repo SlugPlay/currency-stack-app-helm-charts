@@ -6,6 +6,9 @@
 enviroment: production
 namespace: currency-app-production
 appPort: 8000
+
+
+
 # -----------------------------------
 # Deployment
 # -----------------------------------
@@ -25,14 +28,22 @@ livenessProbe:
 readinessProbe:
   httpGet:
     port: 8000
+
+
+
 # -----------------------------------
 # Horizontal Pod Autoscaler
 # -----------------------------------
 autoscaling:
   enabled: true
+
+
+
 # -----------------------------------
 # Pod Distruption Budget
 # -----------------------------------
+
+
 
 # -----------------------------------
 # HTTP Route

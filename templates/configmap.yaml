@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: "{{ .Values.appName }}-configmap"
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: {{ .Values.appLabel }}
+    enviroment: {{ .Values.enviroment }}
+    type: configmap
+data:
+  SERVICE_NAME: {{ .Values.env.serviceName }}
+  AUTHOR: {{ .Values.env.author }}
+  PORT: "{{ .Values.appPort }}"
+  CURRENCY_URL: {{ .Values.env.currencyUrl }}
+  {{- if eq .Values.enviroment "default" }}
+  VERSION: "{{ .Values.env.version }}"
+  {{- else }}
+  VERSION: "{{ .Values.image.tag }}"
+  {{- end }}
