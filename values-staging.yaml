@@ -6,22 +6,17 @@
 enviroment: staging
 namespace: currency-app-staging
 appPort: 8000
-
-
 # -----------------------------------
 # ConfigMap
 # -----------------------------------
 env:
   currencyUrl: vault:/v1/currency-app/data/api-url#CURRENCY_URL
-
-
-
 # -----------------------------------
 # Deployment
 # -----------------------------------
 replicaCount: 3
 image:
-  tag: "latest-staging"
+  tag: "1e433026"
 # CPU limits не указываем, так как могут возникнуть избыточный троттлинг и задержки
 resources:
   requests:
@@ -35,21 +30,14 @@ livenessProbe:
 readinessProbe:
   httpGet:
     port: 8000
-
-
-
 # -----------------------------------
 # Horizontal Pod Autoscaler
 # -----------------------------------
 autoscaling:
   enabled: true
-
-
 # -----------------------------------
 # Pod Distruption Budget
 # -----------------------------------
-
-
 
 # -----------------------------------
 # HTTP Route
