@@ -39,7 +39,7 @@ readinessProbe:
 
 
 vault:
-  role: currency-app-staging
+  role: currency-app-production
 # -----------------------------------
 # Horizontal Pod Autoscaler
 # -----------------------------------
