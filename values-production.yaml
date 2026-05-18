@@ -10,6 +10,14 @@ appPort: 8000
 
 
 # -----------------------------------
+# ConfigMap
+# -----------------------------------
+env:
+  currencyUrl: vault:/v1/currency-app/data/api-url#CURRENCY_URL
+
+
+
+# -----------------------------------
 # Deployment
 # -----------------------------------
 replicaCount: 3

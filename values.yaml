@@ -17,7 +17,8 @@ env:
   serviceName: currency
   version: 0.1.0
   author: m.nasonov
-  currencyUrl: https://www.cbr.ru/scripts/XML_daily_eng.asp
+  currencyUrl: "-"
+  #currencyUrl: https://www.cbr.ru/scripts/XML_daily_eng.asp
 
 
 # -----------------------------------
