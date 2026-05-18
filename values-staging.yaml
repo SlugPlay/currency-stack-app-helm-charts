@@ -10,7 +10,7 @@ appPort: 8000
 # ConfigMap
 # -----------------------------------
 env:
-  currencyUrl: vault:/currency-app/data/api-url#CURRENCY_URL
+  currencyUrl: vault:currency-app/data/api-url#CURRENCY_URL
 # -----------------------------------
 # Deployment
 # -----------------------------------
