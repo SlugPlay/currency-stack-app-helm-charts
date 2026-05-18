@@ -17,8 +17,7 @@ env:
   serviceName: currency
   version: 0.1.0
   author: m.nasonov
-  currencyUrl: "-"
-  #currencyUrl: https://www.cbr.ru/scripts/XML_daily_eng.asp
+  currencyUrl: https://www.cbr.ru/scripts/XML_daily_eng.asp
 
 
 # -----------------------------------
@@ -61,6 +60,8 @@ readinessProbe:
   successThreshold: 1
   failureThreshold: 5
 
+vault:
+  role: default
 
 # -----------------------------------
 # Horizontal Pod Autoscaler

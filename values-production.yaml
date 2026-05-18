@@ -38,7 +38,8 @@ readinessProbe:
     port: 8000
 
 
-
+vault:
+  role: currency-app-staging
 # -----------------------------------
 # Horizontal Pod Autoscaler
 # -----------------------------------

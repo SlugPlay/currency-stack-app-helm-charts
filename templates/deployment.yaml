@@ -28,7 +28,7 @@ spec:
         enviroment: {{ .Values.enviroment }}
         type: pod
       annotations:
-        vault.security.banzaicloud.io/vault-role: "{{ .Values.namespace }}"
+        vault.security.banzaicloud.io/vault-role: "{{ .Values.vault.role }}"
     spec:
       containers:
         - name: "{{ .Values.appName }}-container"
