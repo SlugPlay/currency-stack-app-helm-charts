@@ -30,7 +30,6 @@ livenessProbe:
 readinessProbe:
   httpGet:
     port: 8000
-
 vault:
   role: currency-app-staging
 antiAffinity:
