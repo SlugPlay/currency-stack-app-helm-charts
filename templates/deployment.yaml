@@ -61,4 +61,19 @@ spec:
           readinessProbe:
             {{- toYaml . | nindent 12 }}
           {{- end }}
-
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: {{ .Values.appLabel }}
+                  operator: In
+                  values:
+                  - currency
+                - key: type
+                  operator: In
+                  values:
+                  - pod
+              topologyKey: "kubernetes.io/hostname"
