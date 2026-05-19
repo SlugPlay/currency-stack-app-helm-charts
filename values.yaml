@@ -63,6 +63,21 @@ readinessProbe:
 vault:
   role: default
 
+antiAffinity:
+  enabled: false
+  podAffinityTerm:
+    labelSelector:
+      matchExpressions:
+      - key: currency
+        operator: In
+        values:
+        - currency
+      - key: type
+        operator: In
+        values:
+        - pod
+    topologyKey: "kubernetes.io/hostname"
+
 # -----------------------------------
 # Horizontal Pod Autoscaler
 # -----------------------------------

@@ -33,6 +33,8 @@ readinessProbe:
 
 vault:
   role: currency-app-staging
+antiAffinity:
+  enabled: true
 # -----------------------------------
 # Horizontal Pod Autoscaler
 # -----------------------------------

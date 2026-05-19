@@ -32,6 +32,8 @@ readinessProbe:
     port: 8000
 vault:
   role: currency-app-production
+antiAffinity:
+  enabled: true
 # -----------------------------------
 # Horizontal Pod Autoscaler
 # -----------------------------------
